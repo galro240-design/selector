@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה רואים קודם?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, respectful — a fitting room, not a lab.
+   IDEA: a tailor's fitting card; the "flashlight" is the light in a dark fitting room.
+   PICTURE: an illustrated, faceless figure in an outfit, revealed by the light.
+   COLOUR and TYPE: linen ground, deep ink, one accent = the blue of the fixator clamps. Rubik titles, Assistant body.
+   LAYOUT: one calm centred column; the figure is the picture, questions below. Results: figure-first. */
+:root{color-scheme:dark;--bg:#121622;--ink:#f1ebe0;--mute:#a49e94;--card:#1c2131;--line:#2f364a;--acc:#f2c14e;--on:#1d1606;--sand:#252b3c;--ok:#5fc18a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}.btn:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.mute{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+[data-k=festive]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}[data-k=festive] .chip{padding:0 2px;font-size:14px;letter-spacing:-1px}
+.screen{display:none}.screen.on{display:block}
+.q{margin:26px 0}.q label.t{display:block;font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;min-width:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.lights{display:block;width:100%;height:auto;margin:-8px 0 6px}
+.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg) scale(1.6);opacity:0;font:700 34px/1 Rubik,sans-serif;padding:8px 18px;border:4px solid currentColor;border-radius:12px;pointer-events:none;transition:transform .25s ease-out,opacity .2s;white-space:nowrap;background:rgba(18,22,34,.55)}
+.stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+.cert{border:2px solid var(--acc);border-radius:18px;padding:22px;margin:18px 0;text-align:center;background:var(--card)}
+.cert b{display:block;font:700 clamp(26px,5vw,36px)/1.15 Rubik,sans-serif;color:var(--acc);margin:6px 0}
+.mine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.mine svg{width:100%;height:auto;border-radius:10px;display:block}
+@media(max-width:480px){.mine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+select,input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.consent{background:var(--sand);border-radius:16px;padding:16px 18px;font-size:15px;margin:22px 0}
+.hero{display:flex;gap:22px;align-items:center;margin-bottom:10px}
+.hero svg{flex:none;width:96px;height:auto}
+</style>
+<section class="screen on" id="s-intro"><div class="wrap">
+<svg class="lights" viewBox="0 0 640 70" aria-hidden="true"><path d="M0 8Q160 62 320 22Q480 -14 640 40" fill="none" stroke="#4a4f60" stroke-width="1.5"/><circle cx="30" cy="20" r="9" fill="#f2c14e" opacity=".18"/><circle cx="30" cy="20" r="4" fill="#ffe3a0"/><circle cx="90" cy="36" r="9" fill="#f2c14e" opacity=".18"/><circle cx="90" cy="36" r="4" fill="#ffe3a0"/><circle cx="150" cy="45" r="9" fill="#f2c14e" opacity=".18"/><circle cx="150" cy="45" r="4" fill="#ffe3a0"/><circle cx="210" cy="44" r="9" fill="#f2c14e" opacity=".18"/><circle cx="210" cy="44" r="4" fill="#ffe3a0"/><circle cx="270" cy="34" r="9" fill="#f2c14e" opacity=".18"/><circle cx="270" cy="34" r="4" fill="#ffe3a0"/><circle cx="330" cy="21" r="9" fill="#f2c14e" opacity=".18"/><circle cx="330" cy="21" r="4" fill="#ffe3a0"/><circle cx="390" cy="12" r="9" fill="#f2c14e" opacity=".18"/><circle cx="390" cy="12" r="4" fill="#ffe3a0"/><circle cx="450" cy="10" r="9" fill="#f2c14e" opacity=".18"/><circle cx="450" cy="10" r="4" fill="#ffe3a0"/><circle cx="510" cy="16" r="9" fill="#f2c14e" opacity=".18"/><circle cx="510" cy="16" r="4" fill="#ffe3a0"/><circle cx="570" cy="26" r="9" fill="#f2c14e" opacity=".18"/><circle cx="570" cy="26" r="4" fill="#ffe3a0"/><circle cx="625" cy="37" r="9" fill="#f2c14e" opacity=".18"/><circle cx="625" cy="37" r="4" fill="#ffe3a0"/></svg>
+  <h1>הסלקטור</h1><p class="mute" style="margin-top:-6px">משחק של 3 דקות · עם פנס</p>
+  <p>לילה, כניסה לאולם. הערב <b>את/ה הסלקטור/ית</b> בחתונה. האורחים מגיעים בחושך: רואים אותם לרגע באור של מכונית שעוברת, ואז מאירים אותם עם הפנס (עכבר, או אצבע בטלפון) ומחליטים מי נכנס.</p>
+  <p class="mute">בין האורחים: יוני ותמר, חברים של החתן.</p>
+  <div class="q"><label class="t" for="nick">כינוי (לא חובה)</label><input type="text" id="nick" maxlength="30" autocomplete="off"></div>
+  <div class="q"><label class="t" for="age">גיל</label>
+    <select id="age"><option value="">בחירה</option><option>עד 25</option><option>26–40</option><option>41–60</option><option>61 ומעלה</option></select></div>
+  <div class="consent">הניסוי שומר את התשובות שלך, וגם איך הפנס זז על המסך ולכמה זמן. הנתונים אנונימיים ומשמשים לתרגיל בקורס "עיצוב באמצעות אלגוריתם". אפשר להפסיק בכל רגע.</div>
+  <button class="btn" id="go1">מסכים/ה, לעמדה!</button>
+</div></section>
+
+<section class="screen" id="s-pre"><div class="wrap">
+  <h2>ראיון קצר לסלקטור</h2><p class="mute">רק שתי שאלות לפני המשמרת.</p>
+  <div class="q"><label class="t">מגיע/ה לכניסה אורח/ת עם פרוטזה או מקבע. על מה העין שלך נוחתת קודם?</label>
+    <div class="chips" data-k="declaredFirst" data-opts="head:על הפנים|clothes:על הלבוש|inj:על הפציעה"></div></div>
+  <div class="q"><label class="t">בבגדים, מה חשוב לך יותר?</label>
+    <div class="chips" data-k="comfortStyle"></div><div class="scale"><span>נוחות</span><span>סטייל</span></div></div>
+  <button class="btn" id="go2" disabled>המשמרת מתחילה</button>
+</div></section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.stage{position:relative;width:min(100%,400px);aspect-ratio:300/420;margin:8px auto 0;border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:none;background:#0b0d10}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dark{position:absolute;inset:0;background:rgba(8,10,13,.97);pointer-events:none}
+.hint{position:absolute;inset:auto 0 18px;text-align:center;color:#cfd6e2;font-size:15px;pointer-events:none;transition:opacity .4s}
+</style>
+<section class="screen" id="s-trial"><div class="wrap">
+  <div class="top"><h2 style="margin:0">מי בכניסה?</h2><span class="mute" id="count"></span></div>
+  <div class="bar" style="height:6px;margin:10px 0 4px"><span id="prog" style="background:var(--acc);width:0"></span></div>
+  <div class="stage" id="stage"><div id="fig"></div><div class="dark" id="dark"></div><div class="hint" id="hint">גררו את האצבע או העכבר כאן<br>כדי להאיר את האורח</div><div class="stamp" id="stamp"></div></div>
+  <div class="q"><label class="t">כמה זוהר הלבוש הערב?</label><div class="chips" data-k="festive" data-opts="1:★|2:★★|3:★★★|4:★★★★|5:★★★★★"></div><div class="scale"><span>יום־יומי</span><span>זוהר</span></div></div>
+  <div class="q"><label class="t">ההחלטה שלך</label><div class="chips" data-k="wedding" data-opts="כן:נכנס/ת!|לא:לא הערב"></div></div>
+  <button class="btn" id="next" disabled>לאורח הבא</button>
+</div></section>
+
+<section class="screen" id="s-post"><div class="wrap">
+  <h2>סוף המשמרת</h2><p class="mute">שאלה אחרונה לפני שמקבלים את התעודה.</p>
+  <div class="q"><label class="t">לאן לדעתך הסתכלת הכי הרבה באיורים?</label>
+    <div class="chips" data-k="lookedMost" data-opts="פנים|בגדים|הפציעה או הפרוטזה|לא יודע/ת"></div></div>
+  <button class="btn" id="go3" disabled>לתעודה שלי</button>
+</div></section>
+
+<section class="screen" id="s-end"><div class="wrap">
+  <h2>המשמרת הסתיימה</h2>
+  <div class="cert"><span class="mute">תעודת סלקטור</span><b id="ctype"></b><span id="cdesc"></span></div>
+  <h2>ועכשיו, החשיפה</h2>
+  <p id="reveal"></p>
+  <div class="mine" id="mine"></div>
+  <p class="mute" id="reveal2"></p>
+  <h3 style="margin-top:28px">על מה היה המשחק?</h3>
+  <p>הלבוש באיורים מבוסס על מיזם התנדבותי שמתאים בגדים קיימים לפצועים בשיקום, כדי שיוכלו להתלבש שוב בסטייל שלהם. למשל, חולצה לבנה שהותאמה למקבע חיצוני כדי שפצוע יוכל לבוא בה לחתונה של חבר.</p>
+  <p id="saved" style="font-weight:600"></p>
+  <div class="tools"><button class="btn" id="again">לנסיין/ית הבא/ה</button></div>
+</div></section>
+
+<style>
+.res{max-width:1100px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:700 clamp(26px,4vw,34px)/1.1 Rubik,sans-serif}
+.rows{display:grid;gap:14px;margin:10px 0 30px}
+.row .lb{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--sand)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:10px 0 30px}
+.heat figure{margin:0}.heat svg{width:100%;height:auto;border-radius:12px;background:#0b0d10;display:block}.heat figcaption{font-size:14px;text-align:center;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{font-weight:600;color:var(--mute)}
+.gap{color:#fff;background:#c0453a;border-radius:6px;padding:1px 8px;font-size:13px;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+textarea{width:100%;min-height:140px;font:13px/1.4 monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;min-height:36px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="screen" id="s-results"><div class="wrap res">
+  <p class="mute" style="margin:0"><a href="#" id="back" style="color:var(--acc)">חזרה לניסוי</a></p>
+  <h1 id="headline">תוצאות</h1>
+  <p class="mute" id="sub">טוען נתונים…</p>
+  <div class="kpis" id="kpis"></div>
+  <h2>לאן הלך הפנס, לפי סוג הלבוש</h2>
+  <div class="legend" id="legend"></div>
+  <div class="rows" id="dwell"></div>
+  <h2>מפות חום: כל מסלולי הפנס</h2>
+  <div class="heat" id="heat"></div>
+  <h2>המבט הראשון</h2>
+  <p class="mute">האזור שבו הפנס נעצר ראשון (לפחות 0.3 שניות)</p>
+  <div class="rows" id="first"></div>
+  <h2>מה אמרו מול מה שעשו</h2>
+  <div style="overflow-x:auto"><table class="stack" id="ppl"><thead><tr><th>נסיין/ית</th><th>אמר/ה שהעין נוחתת קודם על</th><th>לדעתו/ה הסתכל/ה על</th><th>בפועל: הכי הרבה</th><th>זמן על אזור הפציעה*</th><th>חגיגיות: רגיל / מותאם</th></tr></thead><tbody></tbody></table></div>
+  <p class="mute">* מתוך זמן ההארה באיורים עם פציעה. "פער" מסומן כשמישהו הצהיר שהעין נוחתת על הפנים או הלבוש, וגם הפנס נעצר ראשון על אזור הפציעה ברוב האיורים עם פציעה.</p>
+  <div class="tools"><button class="btn" id="copy">העתקת הנתונים (CSV לאקסל)</button></div>
+  <textarea id="csv" readonly hidden></textarea>
+</div></section>
+
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CONDS=['arm-tee','arm-cut','arm-adapt','arm-none','leg-shorts','leg-cut','leg-adapt','leg-none'];
+const CL={'arm-tee':'מקבע ביד · חולצה רגילה','arm-cut':'מקבע ביד · חולצה גזורה (אילתור)','arm-adapt':'מקבע ביד · חולצה מותאמת','arm-none':'יד · בלי פציעה (ביקורת)','leg-shorts':'פרוטזה ברגל · מכנסיים קצרים','leg-cut':'פרוטזה ברגל · מכנס גזור (אילתור)','leg-adapt':'פרוטזה ברגל · מכנסיים מותאמים','leg-none':'רגל · בלי פציעה (ביקורת)'};
+const KIND={tee:'reg',shorts:'reg',cut:'cut',adapt:'adapt',none:'none'};const kindOf=c=>KIND[c.split('-')[1]];
+const REG=['head','clothes','inj','other'];
+const RL={head:'פנים',clothes:'בגדים',inj:'אזור הפציעה',other:'רקע'};
+const RC={head:'#d9a23b',clothes:'#3d8f6e',inj:'#1f5fd1',other:'#9a958c'};
+
+/* ---------- illustrations: hand-drawn people, realistic clothes ---------- */
+const INK='#2a2622';
+const TEXO={knit:.13,slub:.2,twill:.22};
+const DEFS=`<defs>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+<filter id="knit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4 1.1" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .25 0 0 0 0 .23 0 0 0 0 .2 0 0 0 -1.6 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="slub" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1 .06" numOctaves="2" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 -2.2 1.25"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="twill" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6 .5" numOctaves="1" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 .95"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="soft1"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="1.2" dy="2" stdDeviation="1.4" flood-color="#1a1410" flood-opacity=".32"/></filter>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8e959c"/><stop offset=".35" stop-color="#f2f4f6"/><stop offset=".6" stop-color="#b4bac0"/><stop offset="1" stop-color="#7c838a"/></linearGradient>
+<linearGradient id="carbon" x1="0" x2="1"><stop offset="0" stop-color="#1d1f23"/><stop offset=".4" stop-color="#4a4f57"/><stop offset=".55" stop-color="#2a2d32"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+<linearGradient id="clampg" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86ef"/><stop offset=".5" stop-color="#1f5fd1"/><stop offset="1" stop-color="#173f8e"/></linearGradient>
+<linearGradient id="satin" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient>
+<pattern id="lace" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.8" fill="none" stroke="#c9bfad" stroke-width=".6"/><circle cx="4.5" cy="4.5" r=".9" fill="#d3c9b8"/><path d="M0 0l1.6 1.6M9 0l-1.6 1.6M0 9l1.6 -1.6M9 9l-1.6 -1.6" stroke="#d8cfbf" stroke-width=".5"/></pattern><radialGradient id="btn" cx=".35" cy=".35"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#d8d0c0"/></radialGradient>
+</defs>`;
+/* one realistic garment piece: base colour, texture, light, shade, outline */
+function cloth(d,base,tex,shade=''){
+  return `<g filter="url(#cut)"><path d="${d}" fill="${base}"/><path d="${d}" fill="#000" filter="url(#${tex})" opacity="${TEXO[tex]}"/>${shade}</g>`;
+}
+const crease=(d,o=.22,w=3)=>`<path d="${d}" fill="none" stroke="#3a2e22" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" filter="url(#soft1)"/>`;
+const light=(d,o=.5,w=4)=>`<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" filter="url(#soft1)"/>`;
+const shadeFill=(d,o=.16)=>`<path d="${d}" fill="#2b2118" opacity="${o}" filter="url(#soft)"/>`;
+const stitch=(d,c='#9c907c')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width=".7" stroke-dasharray="2 1.6"/>`;
+const button=(x,y,r=2.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#btn)" stroke="#a89f8e" stroke-width=".5"/><circle cx="${x-.7}" cy="${y}" r=".45" fill="#8a8172"/><circle cx="${x+.7}" cy="${y}" r=".45" fill="#8a8172"/>`;
+
+/* ---- hand-drawn heads (from the character sheet) ---- */
+function headYoni(){
+  return `<g transform="translate(150 56) scale(.6) translate(-210 -118)">
+  <g filter="url(#wob)">
+   <ellipse cx="212" cy="120" rx="40" ry="48" fill="#d6a07a"/>
+   <path d="M172 128Q176 168 210 172Q244 168 248 128Q240 150 210 152Q180 150 172 128Z" fill="#3b2a20" opacity=".88"/>
+   <g fill="#2f221a"><circle cx="176" cy="88" r="15"/><circle cx="194" cy="72" r="16"/><circle cx="214" cy="66" r="16"/><circle cx="233" cy="74" r="15"/><circle cx="248" cy="92" r="13"/><circle cx="168" cy="106" r="10"/><circle cx="252" cy="110" r="9"/></g>
+  </g>
+  <g filter="url(#wob)" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M170 116Q168 66 210 68Q252 66 250 116Q252 168 210 170Q168 168 170 116Z"/>
+   <path d="M169 108q-10 -2 -9 12q2 10 10 8M251 108q10 -2 9 12q-2 10 -10 8"/>
+   <path d="M180 92q8 -20 24 -18M204 78q10 -16 28 -6M232 78q16 2 16 20"/>
+   <path d="M186 106q10 -6 18 -2"/><path d="M218 100q10 -6 20 2"/>
+   <circle cx="194" cy="118" r="4" fill="${INK}"/>
+   <path d="M218 120q9 -7 18 0" stroke-width="4"/>
+   <path d="M210 120q-6 14 0 18q4 2 6 -1"/>
+   <path d="M190 146q14 10 32 -6" stroke-width="3.8"/><path d="M220 141l5 -2"/>
+  </g></g>`;
+}
+function headTamar(){
+  return `<g transform="translate(150 54) scale(.6) translate(-230 -118)">
+  <g filter="url(#wob)">
+   <path d="M268 62q48 -4 52 40q4 44 -22 74q14 -40 -2 -72q-10 -24 -28 -30z" fill="#241913"/>
+   <ellipse cx="232" cy="120" rx="36" ry="44" fill="#d9b08e"/>
+  </g>
+  <g filter="url(#wob)" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M268 62q48 -2 50 42q2 40 -20 70M276 70q30 10 28 50"/>
+   <path d="M194 116Q192 72 230 72Q268 72 266 116Q266 162 230 164Q194 162 194 116Z"/>
+   <path d="M196 102Q206 66 242 70Q270 76 268 108Q248 92 230 94Q214 84 196 102Z" fill="#241913"/>
+   <circle cx="197" cy="134" r="7" stroke="#c49a2c" stroke-width="3"/><circle cx="263" cy="134" r="7" stroke="#c49a2c" stroke-width="3"/>
+   <path d="M206 104q10 -8 20 -2"/><path d="M236 98q10 -10 22 -2"/>
+   <circle cx="216" cy="118" r="4" fill="${INK}"/><circle cx="246" cy="116" r="4" fill="${INK}"/>
+   <path d="M230 120q-5 12 0 16q3 2 5 -1"/>
+   <path d="M212 144q16 8 34 -4" stroke-width="3.8"/><path d="M246 140q4 -1 6 -5"/>
+  </g></g>`;
+}
+/* hand-drawn skin parts */
+const inkSkin=(d,skin)=>`<g filter="url(#wob)"><path d="${d}" fill="${skin}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+const hand=(x,y,skin)=>inkSkin(`M${x-6} ${y-7}Q${x-8} ${y+6} ${x-2} ${y+10}Q${x+6} ${y+11} ${x+7} ${y+2}L${x+6} ${y-7}Z`,skin);
+const room=`<rect width="300" height="420" fill="#ebe5da"/><rect y="372" width="300" height="48" fill="#d8cfbf"/><path d="M0 372H300" stroke="#c7bca9"/><ellipse cx="150" cy="406" rx="62" ry="5" fill="#000" opacity=".12"/>`;
+
+/* ---- shared garments ---- */
+function chinos(){ // Yoni: navy chinos
+  const d='M110 210L190 210L193 392L156 392L150 262L144 392L107 392Z';
+  return cloth(d,'#2d3a52','twill',
+    shadeFill('M150 262L156 392L172 392L162 270Z',.25)+shadeFill('M176 216L192 216L193 392L182 392Z',.22)+
+    light('M120 228L118 380',.18,5)+crease('M128 300L127 388',.2,1.5)+crease('M172 300L174 388',.2,1.5)+
+    `<path d="M110 210H190V219H110Z" fill="#26324a"/>`+stitch('M150 220V256','#5c6b88')+stitch('M112 223Q124 232 132 222','#5c6b88')+stitch('M188 223Q176 232 168 222','#5c6b88')+
+    crease('M140 262Q150 268 158 262',.25,2));
+}
+function sneakers(){
+  const one=(x)=>`<g filter="url(#cut)"><path d="M${x-20} 392Q${x-20} 386 ${x-12} 386L${x+6} 386Q${x+20} 388 ${x+22} 398L${x+22} 404L${x-20} 404Z" fill="#f7f6f2"/><path d="M${x-20} 400H${x+22}V404H${x-20}Z" fill="#dcd8cf"/><path d="M${x-6} 388l4 4M${x-2} 388l4 4M${x+2} 388l4 4" stroke="#b8b2a6" stroke-width=".8"/></g>`;
+  return one(126)+one(173);
+}
+function loafers(left=true,right=true){
+  const one=(x)=>`<g filter="url(#cut)"><path d="M${x-14} 392Q${x-14} 387 ${x-8} 387L${x+8} 387Q${x+18} 389 ${x+20} 398L${x+20} 403L${x-14} 403Z" fill="#c99a2e"/><path d="M${x-14} 400H${x+20}V403H${x-14}Z" fill="#7a5a14"/><path d="M${x-4} 390H${x+8}" stroke="#e8c46a" stroke-width="1.4"/></g>`;
+  return (left?one(128):'')+(right?one(170):'');
+}
+function festiveTop(){ // Tamar: emerald satin wrap top, V neckline, flutter sleeves
+  const d='M104 102L134 90L150 132L166 90L196 102L214 138L196 146L190 132L192 214L108 214L110 132L104 146L86 138Z';
+  return cloth(d,'#1d5b4c','knit',`<path d="${d}" fill="url(#satin)"/>`+
+    light('M120 120Q117 170 122 208',.32,4)+light('M172 120Q166 150 156 172',.25,3)+crease('M166 92L128 206',.3,2.2)+crease('M150 160Q160 186 158 210',.18,2)+crease('M180 130Q184 170 182 210',.22,3)+
+    `<path d="M166 92L128 206" stroke="#13453a" stroke-width="1.2" fill="none"/><path d="M134 90L150 132L166 90" fill="none" stroke="#13453a" stroke-width="1.2"/>`+
+    `<path d="M108 196Q150 204 192 196L192 206Q150 214 108 206Z" fill="#174c40"/><path d="M118 204q-6 14 -2 24M124 205q2 14 8 22" stroke="#1d5b4c" stroke-width="3.4" fill="none" stroke-linecap="round"/>`+
+    `<path d="M86 138Q95 150 104 146M214 138Q205 150 196 146" fill="none" stroke="#13453a" stroke-width="1"/>`);
+}
+/* ---- Yoni tops ---- */
+function tee(cutRight,col='#3f5a46',rib='#33493a',st='#6d8a74'){
+  const d=cutRight
+    ?'M100 104L132 94Q150 106 168 94L192 102L196 108L190 116L196 124L189 130L192 214L108 214L110 136L106 156L82 148L94 110Z'
+    :'M100 104L132 94Q150 106 168 94L200 104L218 148L194 156L190 136L192 214L108 214L110 136L106 156L82 148L94 110Z';
+  return cloth(d,col,'knit',
+    shadeFill('M176 120L190 130L192 214L178 214Z',.18)+light('M118 120Q116 170 120 208',.25,5)+crease('M140 160Q150 176 160 168',.14,2)+crease('M130 200Q150 196 170 204',.12,2)+
+    `<path d="M132 94Q150 106 168 94" fill="none" stroke="${rib}" stroke-width="3"/>`+stitch('M110 209H190',st)+stitch('M84 146L106 153',st)+(cutRight?'':stitch('M216 146L194 153',st))+
+    (cutRight?`<path d="M192 102l6 4M196 112l7 2M194 122l7 3" stroke="${col}" stroke-width="1" fill="none"/>`:''));
+}
+function linenShirt(adapted){
+  const body='M102 104L132 92L150 112L168 92L198 104L222 226L206 230L190 140L192 220Q150 226 108 220L110 140L94 230L78 226Z';
+  const sh=shadeFill('M178 112L198 104L208 170L192 150Z',.15)+shadeFill('M178 150L192 160L192 220L180 222Z',.15)+
+    light('M116 118Q112 170 118 214',.55,6)+
+    crease('M120 150Q134 160 146 152',.15,2)+crease('M156 182Q168 178 178 188',.15,2)+crease('M200 150Q206 170 204 196',.16,2)+crease('M98 150Q92 180 90 206',.14,2)+
+    crease('M206 205l9 -3M206 212l10 -2',.18,1.4)+crease('M86 205l-9 -3',.18,1.4);
+  let s=cloth(body,'#f2eee4','slub',sh);
+  // collar, placket, buttons, cuffs, pocket
+  s+=`<g filter="url(#cut)"><path d="M132 92L150 112L140 120L128 102Z" fill="#f6f3ea" stroke="#d8d0c0" stroke-width=".6"/><path d="M168 92L150 112L160 120L172 102Z" fill="#f6f3ea" stroke="#d8d0c0" stroke-width=".6"/></g>`;
+  s+=`<path d="M146 114V222M154 114V222" stroke="#d6cfbf" stroke-width=".8"/>`+[128,150,172,194,214].map(y=>button(150,y)).join('');
+  s+=`<path d="M78 226L94 230L95 222L80 218Z" fill="#ebe6da" stroke="#d3cbb9" stroke-width=".6"/><path d="M206 230L222 226L220 218L205 222Z" fill="#ebe6da" stroke="#d3cbb9" stroke-width=".6"/>`+button(87,224,1.6)+button(213,224,1.6);
+  s+=stitch('M116 132H134V150Q125 154 116 150Z','#c8bfae');
+  if(adapted){
+    // side opening along the outer sleeve: binding tape + snaps
+    s+=`<path d="M200 106L219 214" stroke="#e4ddcd" stroke-width="3"/>`+stitch('M201 106L220 214','#b9ae98')+[124,150,176,200].map(y=>{const x=200+(y-106)*.176;return `<circle cx="${x}" cy="${y}" r="1.8" fill="#cfc6b3" stroke="#9e937d" stroke-width=".5"/>`}).join('');
+  }
+  return s;
+}
+/* fixator on Yoni's right arm (screen right) */
+function fixator(skinHoles){
+  const ox=y=>200+(y-104)*.172;
+  const pin=y=>{const e=ox(y)-5;return `<ellipse cx="${e}" cy="${y}" rx="1.8" ry="2.6" fill="${skinHoles?'#8c5a48':'#6d6452'}" stroke="${skinHoles?'#f4f1ea':'#e4ddcd'}" stroke-width="1"/><path d="M${e} ${y}H${ox(y)+24}" stroke="#a7aeb5" stroke-width="2.2"/><path d="M${e} ${y-.6}H${ox(y)+24}" stroke="#eef1f3" stroke-width=".7"/>`};
+  const rod=(dx)=>`<path d="M${ox(108)+dx} 108L${ox(218)+dx} 218" stroke="url(#metal)" stroke-width="3.4" stroke-linecap="round"/>`;
+  return `<g filter="url(#cut)">`+[124,132,196,204].map(pin).join('')+rod(15)+rod(21)+
+    `<rect x="${ox(128)+11}" y="120" width="15" height="16" rx="3" fill="url(#clampg)"/><rect x="${ox(200)+11}" y="192" width="15" height="16" rx="3" fill="url(#clampg)"/>`+
+    `<path d="M${ox(128)+12} 122h13M${ox(200)+12} 194h13" stroke="#9cc0ff" stroke-width="1"/><circle cx="${ox(118)+18}" cy="117" r="2" fill="#dfe3e7"/><circle cx="${ox(190)+18}" cy="189" r="2" fill="#dfe3e7"/></g>`;
+}
+function bandagedArm(){
+  const d='M188 112L202 106L220 226L206 230Z';
+  return `<g filter="url(#cut)"><path d="${d}" fill="#f7f6f1"/><path d="${d}" fill="#000" filter="url(#knit)" opacity=".12"/>`+
+    [126,142,158,174,190,206,220].map(y=>`<path d="M${188+(y-112)*.14} ${y}L${206+(y-112)*.13} ${y-8}" stroke="#d9d6cc" stroke-width="1.2"/>`).join('')+`</g>`+
+    `<g filter="url(#cut)"><path d="M204 228h18l-1 16h-16z" fill="#efeee8"/><path d="M204 233h18" stroke="#2a2a2a" stroke-width="3"/></g>`;
+}
+function figArm(k,v,extra){
+  const skin='#d6a07a';
+  let s=`<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">${room}`;
+  s+=chinos()+sneakers();
+  // skin arms (visible below short sleeves)
+  if(k==='none'){ s+=hand(88,236,skin)+hand(212,236,skin)+linenShirt(false)+neck(skin)+headYoni(); }
+  else if(k==='adapt'){ s+=hand(88,236,skin)+hand(212,236,skin)+linenShirt(true)+fixator(false)+neck(skin)+headYoni(); }
+  else { s+=inkSkin('M86 150L106 156L98 232L82 230Z',skin)+hand(90,236,skin)+bandagedArm()+tee(k==='cut')+fixator(true)+neck(skin)+headYoni(); }
+  return s+extra+`</svg>`;
+}
+const neck=(skin)=>inkSkin('M142 78L158 78L160 96Q150 102 140 96Z',skin);
+/* ---- Tamar: trousers / shorts + prosthesis ---- */
+function trousers(k){
+  const L='M108 210L150 210L150 262L146 394L110 394Z', Rfull='M150 210L192 210L190 394L154 394L150 262Z';
+  const Rcut='M150 210L192 210L190 300L184 306L180 298L174 308L168 299L162 307L157 299L153 304L150 262Z';
+  const Radapt='M150 210L192 210L190 384L154 384L150 262Z';
+  const R=k==='cut'?Rcut:k==='adapt'?Radapt:Rfull;
+  const base='#33363d';
+  let s=cloth(L,base,'twill',shadeFill('M136 230L146 230L146 394L138 394Z',.25)+light('M118 222L116 386',.12,4)+crease('M128 260L128 390',.25,1.4));
+  s+=cloth(R,base,'twill',shadeFill('M178 214L192 214L190 '+(k==='cut'?'300':'390')+'L180 '+(k==='cut'?'300':'390')+'Z',.25)+light('M160 222L160 '+(k==='cut'?'296':'380'),.12,4)+crease('M172 260L173 '+(k==='cut'?'298':'382'),.25,1.4));
+  s+=`<path d="M108 210H192V219H108Z" fill="#2b2d33"/>`+stitch('M150 220V256','#5d616b');
+  if(k==='cut') s+=`<path d="M157 299l-1 7M168 299l1 8M180 298l2 7M162 307l-2 6M174 308l0 6" stroke="#5d616b" stroke-width=".9"/>`;
+  if(k==='adapt'){ // side zipper with teeth + pull
+    s+=`<path d="M191 220L189.4 380" stroke="#8c8f94" stroke-width="2.6"/><path d="M191 220L189.4 380" stroke="#d7dadd" stroke-width="1.6" stroke-dasharray="1 1.2"/><g filter="url(#cut)"><rect x="185" y="296" width="7" height="11" rx="1.5" fill="url(#metal)"/><rect x="186.5" y="306" width="4" height="7" rx="1.5" fill="url(#metal)"/></g>`;
+  }
+  return s;
+}
+function tailoredShorts(){
+  const d='M108 210L192 210L194 272L154 272L150 248L146 272L106 272Z';
+  return cloth(d,'#c9b79a','slub',shadeFill('M176 214L192 214L194 272L180 272Z',.2)+light('M118 222L116 264',.3,4)+`<path d="M108 210H192V219H108Z" fill="#bba886"/>`+stitch('M106 268H146M154 268H194','#9b8a6c')+stitch('M150 220V246','#9b8a6c')+crease('M128 240L127 268',.2,1.4)+crease('M172 240L173 268',.2,1.4));
+}
+function prosthesis(){
+  return `<g filter="url(#cut)"><path d="M156 296L186 296L182 334Q171 344 160 334Z" fill="url(#carbon)"/><path d="M158 300H184" stroke="#6b7078" stroke-width="1.5"/>`+
+    `<rect x="166" y="334" width="9" height="56" rx="2" fill="url(#metal)"/><rect x="163" y="382" width="15" height="9" rx="2" fill="#7c838a"/></g>`;
+}
+function figLeg(k,v,extra){
+  const skin='#d9b08e';
+  let s=`<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">${room}`;
+  // legs underneath
+  if(k==='shorts'){ s+=inkSkin('M114 266L144 266L142 392L120 392Z',skin)+inkSkin('M156 266L186 266L184 300L158 300Z',skin)+prosthesis(); }
+  else if(k==='cut'||k==='adapt') s+=prosthesis();
+  s+=loafers();
+  s+=(k==='shorts'?tailoredShorts():trousers(k));
+  // arms skin + hands
+  s+=inkSkin('M90 142L104 148L98 230L84 228Z',skin)+inkSkin('M196 148L210 142L216 228L202 230Z',skin)+hand(90,234,skin)+hand(210,234,skin);
+  if(k==='adapt'||k==='none') s+=inkSkin('M141 76L159 76L160 92L150 132L140 92Z',skin)+festiveTop();
+  else s+=tee(false,'#9a9894','#86847f','#c2c0bb')+inkSkin('M143 76L157 76L159 94Q150 100 141 94Z',skin);
+  s+=headTamar();
+  return s+extra+`</svg>`;
+}
+function fig(c,v,extra=''){const [body,kind]=c.split('-');return (body==='leg'?figLeg:figArm)(kind,v,extra)}
+function hit(c,x,y){
+  if(((x-150)/30)**2+((y-54)/36)**2<=1) return 'head';
+  if(c.startsWith('leg')){ if(x>=150&&x<=200&&y>=288&&y<=410) return 'inj'; }
+  else if(x>=192&&x<=252&&y>=100&&y<=250) return 'inj';
+  if(x>=72&&x<=236&&y>=84&&y<=410) return 'clothes';
+  return 'other';
+}
+
+/* ===== line people in motion (loads after figs.js: reuses DEFS, cloth, crease, light, shadeFill, stitch, button, room) ===== */
+const LN='#1d1b19';
+const ln=(d,w=2)=>`<path d="${d}" fill="none" stroke="${LN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rot=(a,x,y,inner)=>`<g transform="translate(${x} ${y}) rotate(${a})">${inner}</g>`;
+const POSE={
+  yoni:{lean:-4,lA:100,lB:72,rA:-10,lLeg:5,rLeg:-9,headTilt:-8},
+  tamar:{lean:5,lA:32,lB:-104,rA:-118,rB:-58,lLeg:6,rLeg:-12,headTilt:10}
+};
+/* ---- sleeves, hanging straight down from the shoulder (0,0) ---- */
+const SL={tee:'M-13 -4L13 -4L14 44L-14 44Z',upper:'M-12 -4L12 -4L11 64L-11 64Z',lower:'M-11 -2L11 -2L9 56L-9 56Z'};
+function teeSleeve(col,st){return cloth(SL.tee,col,'knit',shadeFill('M4 0L13 0L14 44L6 44Z',.18)+stitch('M-13 40L13 40',st))}
+function shirtUpper(){return cloth(SL.upper,'#f2eee4','slub',light('M-6 6L-6 58',.5,4)+crease('M-8 30q6 4 14 0',.14,1.6)+shadeFill('M4 0L12 0L11 64L5 64Z',.14))}
+function shirtLower(adapted){return cloth(SL.lower,'#f2eee4','slub',light('M-5 4L-4 50',.45,3)+crease('M-6 20q5 4 12 0',.14,1.4))+
+  `<path d="M-10 46L10 46L9 58L-9 58Z" fill="#ebe6da" stroke="#d3cbb9" stroke-width=".6"/>`+button(5,52,1.5)}
+/* an arm: upper part rotated a at the shoulder, forearm rotated b at the elbow (y=64) */
+function arm(a,b,upper,lower,tail){
+  return rot(a,0,0,upper+`<g transform="translate(0 64) rotate(${b})">${lower}${tail||''}</g>`);
+}
+/* ---- torsos (no sleeves) ---- */
+function teeTorso(col,rib,st,cut){
+  const d='M104 100L132 92Q150 104 168 92L196 100L192 214L108 214Z';
+  return cloth(d,col,'knit',shadeFill('M176 110L196 104L192 214L178 214Z',.18)+light('M118 116Q116 170 120 208',.25,5)+crease('M140 160Q150 176 160 168',.14,2)+
+    `<path d="M132 92Q150 104 168 92" fill="none" stroke="${rib}" stroke-width="3"/>`+stitch('M110 209H190',st)+(cut?`<path d="M194 100l6 4M195 110l7 2M193 120l6 3" stroke="${col}" stroke-width="1" fill="none"/>`:''));
+}
+function shirtTorso(){
+  const d='M104 100L132 90L150 110L168 90L196 100L192 220Q150 226 108 220Z';
+  let s=cloth(d,'#f2eee4','slub',shadeFill('M178 110L196 102L192 220L180 222Z',.15)+light('M116 118Q112 170 118 214',.55,6)+crease('M120 150Q134 160 146 152',.15,2)+crease('M156 182Q168 178 178 188',.15,2));
+  s+=`<g filter="url(#cut)"><path d="M132 90L150 110L140 118L128 100Z" fill="#f6f3ea" stroke="#d8d0c0" stroke-width=".6"/><path d="M168 90L150 110L160 118L172 100Z" fill="#f6f3ea" stroke="#d8d0c0" stroke-width=".6"/></g>`;
+  s+=`<path d="M146 112V222M154 112V222" stroke="#d6cfbf" stroke-width=".8"/>`+[126,148,170,192,212].map(y=>button(150,y)).join('')+stitch('M116 130H134V148Q125 152 116 148Z','#c8bfae');
+  return s;
+}
+function wrapTorso(){ // Tamar: white lace wrap blouse, V neckline, gold belt
+  const d='M104 100L134 88L150 132L166 88L196 100L192 214L108 214Z';
+  return cloth(d,'#f8f5ef','knit',`<path d="${d}" fill="url(#lace)" opacity=".6"/><path d="${d}" fill="url(#satin)" opacity=".5"/>`+light('M120 118Q117 170 122 208',.5,5)+crease('M166 90L128 206',.22,2.2)+crease('M180 128Q184 170 182 210',.16,3)+
+    `<path d="M166 90L128 206" stroke="#d6ccba" stroke-width="1.4" fill="none"/>`+[...Array(11)].map((_,i)=>{const y=92+i*4,x1=134+(i*4)*.36,x2=166-(i*4)*.36;return `<circle cx="${x1}" cy="${y}" r="1.6" fill="none" stroke="#cfc4b1" stroke-width=".6"/><circle cx="${x2}" cy="${y}" r="1.6" fill="none" stroke="#cfc4b1" stroke-width=".6"/>`}).join('')+
+    `<path d="M108 198Q150 205 192 198L192 204Q150 211 108 204Z" fill="#c9a54a"/><path d="M108 199Q150 206 192 199" stroke="#f0d68a" stroke-width=".8" fill="none"/>`+
+    [...Array(14)].map((_,i)=>`<path d="M${108+i*6} 214q3 4 6 0" fill="none" stroke="#d6ccba" stroke-width=".8"/>`).join(''));
+}
+const flutter=()=>cloth('M-14 -4L14 -4L18 34Q0 42 -18 34Z','#f8f5ef','knit',`<path d="M-14 -4L14 -4L18 34Q0 42 -18 34Z" fill="url(#lace)" opacity=".6"/>`+crease('M-4 6L-6 34',.18,1.6)+[...Array(6)].map((_,i)=>`<path d="M${-18+i*6} ${34+(i<3?i*1.5:(5-i)*1.5)}q3 4 6 0" fill="none" stroke="#d6ccba" stroke-width=".8"/>`).join(''));
+/* ---- injured arm pieces (local coords, arm hanging down, length ~124) ---- */
+function fixLocal(sleeve){ // rods on the outer side (+x), pins enter the arm/sleeve
+  const pin=y=>`<circle cx="3" cy="${y}" r="1.7" fill="${sleeve?'#8f8676':'#8c5a48'}" stroke="${sleeve?'#e4ddcd':'#f4f1ea'}" stroke-width=".9"/><path d="M3 ${y}H24" stroke="#a7aeb5" stroke-width="2.2"/><path d="M3 ${y-.6}H24" stroke="#eef1f3" stroke-width=".7"/>`;
+  return `<g filter="url(#cut)">`+[20,28,96,104].map(pin).join('')+
+    `<path d="M17 6L17 118M23 6L23 118" stroke="url(#metal)" stroke-width="3.4" stroke-linecap="round"/>`+
+    `<rect x="12" y="16" width="16" height="16" rx="3" fill="url(#clampg)"/><rect x="12" y="92" width="16" height="16" rx="3" fill="url(#clampg)"/><path d="M13 18h14M13 94h14" stroke="#9cc0ff" stroke-width="1"/></g>`;
+}
+const bandage=(from)=>`<g filter="url(#cut)"><path d="M-8 ${from}L8 ${from}L7 122L-7 122Z" fill="#f7f6f1"/>`+[...Array(8)].map((_,i)=>{const y=from+8+i*((114-from)/8);return `<path d="M-8 ${y+4}L8 ${y-4}" stroke="#d9d6cc" stroke-width="1.1"/>`}).join('')+`<path d="M-7 122h14l-1 12h-12z" fill="#efeee8"/><path d="M-7 126h14" stroke="#2a2a2a" stroke-width="2.6"/></g>`;
+function injuredArm(k){
+  if(k==='tee') return bandage(40)+teeSleeve('#3f5a46','#6d8a74')+fixLocal(false);
+  if(k==='cut') return bandage(2)+`<path d="M-13 -4L13 -4L9 6L4 2L0 9L-5 3L-10 8Z" fill="#3f5a46"/>`+fixLocal(false);
+  const sl=k==='adapt';
+  return cloth('M-12 -4L12 -4L9 120L-9 120Z','#f2eee4','slub',light('M-6 6L-4 112',.5,4)+shadeFill('M4 0L12 0L9 120L4 120Z',.14))+
+    `<path d="M-9 112L9 112L9 124L-9 124Z" fill="#ebe6da" stroke="#d3cbb9" stroke-width=".6"/>`+ln('M0 124V134',2)+
+    (sl?`<path d="M10 2L8 112" stroke="#e4ddcd" stroke-width="3"/>`+stitch('M11 2L9 112','#b9ae98')+[46,70].map(y=>`<circle cx="9.6" cy="${y}" r="1.7" fill="#cfc6b3" stroke="#9e937d" stroke-width=".5"/>`).join('')+fixLocal(true):'');
+}
+/* ---- legs (local coords hanging from the hip) ---- */
+const trouserLeg=(col,len=180)=>cloth(`M-19 0L19 0L17 ${len}L-17 ${len}Z`,col,'twill',shadeFill(`M6 4L19 4L17 ${len}L8 ${len}Z`,.25)+light(`M-10 10L-9 ${len-8}`,.12,4)+crease(`M-2 50L-2 ${len-4}`,.25,1.4));
+const sneaker=()=>`<g filter="url(#cut)"><path d="M-16 176Q-16 170 -8 170L8 170Q20 172 22 182L22 188L-16 188Z" fill="#f7f6f2"/><path d="M-16 184H22V188H-16Z" fill="#dcd8cf"/></g>`;
+const loafer=()=>`<g filter="url(#cut)"><path d="M-13 176Q-13 171 -7 171L8 171Q18 173 20 182L20 187L-13 187Z" fill="#c99a2e"/><path d="M-13 184H20V187H-13Z" fill="#7a5a14"/><path d="M-3 174H9" stroke="#e8c46a" stroke-width="1.4"/></g>`;
+const prosLocal=()=>`<g filter="url(#cut)"><path d="M-15 82L15 82L11 120Q0 130 -11 120Z" fill="url(#carbon)"/><path d="M-12 86H12" stroke="#6b7078" stroke-width="1.5"/><rect x="-4.5" y="120" width="9" height="52" rx="2" fill="url(#metal)"/><rect x="-7" y="166" width="14" height="8" rx="2" fill="#7c838a"/></g>`;
+function headLine(who,tilt){
+  const base=`<circle cx="0" cy="0" r="23" fill="#ebe5da" stroke="${LN}" stroke-width="2"/>`;
+  const f=who==='yoni'
+    ?ln('M-19 -10q3 -14 14 -16q4 -6 12 -3q10 0 13 10',1.6)+ln('M-12 -14q2 -5 6 -5M0 -20q3 -4 7 -2M10 -16q4 0 5 4',1.2)+ln('M6 4q3 -3 6 0',1.6)
+    :ln('M14 -17q22 -10 26 14q2 16 -10 26',1.8)+`<circle cx="-19" cy="8" r="3" fill="none" stroke="#c49a2c" stroke-width="1.4"/>`;
+  return `<g transform="translate(150 54) rotate(${tilt})">${base}${f}</g>`;
+}
+function figure(who,k,extra){
+  const P=POSE[who];
+  let s=`<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">${room}`;
+  /* legs */
+  if(who==='yoni'){
+    s+=rot(P.lLeg,131,212,trouserLeg('#2d3a52')+sneaker())+rot(P.rLeg,169,212,trouserLeg('#2d3a52')+sneaker());
+    s+=`<path d="M110 206H190V220H110Z" fill="#26324a"/><path d="M118 214L182 214L162 236L138 236Z" fill="#2d3a52"/>`;
+  }else{
+    const dark='#33363d';
+    const left = k==='shorts'?ln('M0 56V172')+cloth('M-19 0L19 0L19 58L-19 58Z','#c9b79a','slub',stitch('M-19 54H19','#9b8a6c'))+loafer():trouserLeg(dark)+loafer();
+    let right;
+    if(k==='shorts') right=ln('M0 56V84')+prosLocal()+cloth('M-19 0L19 0L19 58L-19 58Z','#c9b79a','slub',stitch('M-19 54H19','#9b8a6c'))+loafer();
+    else if(k==='cut') right=prosLocal()+cloth('M-19 0L19 0L17 88L12 94L8 86L2 96L-4 87L-9 95L-14 87L-17 92Z',dark,'twill',shadeFill('M6 4L19 4L17 88L8 88Z',.25))+`<path d="M-9 95l-1 6M2 96l1 6M12 94l2 5" stroke="#5d616b" stroke-width=".9"/>`+loafer();
+    else if(k==='adapt') right=prosLocal()+trouserLeg(dark,170)+`<path d="M18 6L16.4 166" stroke="#8c8f94" stroke-width="2.6"/><path d="M18 6L16.4 166" stroke="#d7dadd" stroke-width="1.6" stroke-dasharray="1 1.2"/><g filter="url(#cut)"><rect x="12.5" y="82" width="7" height="11" rx="1.5" fill="url(#metal)"/></g>`+loafer();
+    else right=trouserLeg(dark)+loafer();
+    s+=rot(P.lLeg,131,212,left)+rot(P.rLeg,169,212,right);
+    const top=k==='shorts'?'#c9b79a':dark;
+    s+=`<path d="M110 206H190V220H110Z" fill="${k==='shorts'?'#bba886':'#2b2d33'}"/><path d="M118 214L182 214L162 236L138 236Z" fill="${top}"/>`;
+  }
+  /* upper body, leaning */
+  let u='';
+  const festive=k==='adapt'||k==='none';
+  if(who==='yoni'){
+    const L=festive?arm(P.lA,P.lB,shirtUpper(),shirtLower(),ln('M0 58V68')):arm(P.lA,P.lB,teeSleeve('#3f5a46','#6d8a74')+ln('M0 44V64'),ln('M0 0V52'));
+    u+=`<g transform="translate(104 106)">${L}</g>`;
+    u+=`<g transform="translate(196 106) rotate(${P.rA})">${k==='none'?injuredArm('plain'):injuredArm(k)}</g>`;
+    u+=festive?shirtTorso():teeTorso('#3f5a46','#33493a','#6d8a74',k==='cut');
+  }else{
+    const sl=festive?flutter():teeSleeve('#9a9894','#c2c0bb');
+    const top=festive?34:44;
+    u+=`<g transform="translate(104 104)">${arm(P.lA,P.lB,sl+ln(`M0 ${top}V64`),ln('M0 0V58'))}</g>`;
+    u+=`<g transform="translate(196 104)">${arm(P.rA,P.rB,sl+ln(`M0 ${top}V64`),ln('M0 0V60'))}</g>`;
+    u+=festive?wrapTorso():teeTorso('#9a9894','#86847f','#c2c0bb',false);
+  }
+  u+=ln('M150 77V94')+headLine(who,P.headTilt);
+  s+=`<g transform="rotate(${P.lean} 150 214)">${u}</g>`;
+  return s+extra+`</svg>`;
+}
+fig=function(c,v,extra=''){const [body,kind]=c.split('-');return figure(body==='leg'?'tamar':'yoni',kind,extra)};
+hit=function(c,x,y){
+  const leg=c.startsWith('leg');
+  const hx=leg?164:139,hy=56;
+  if(((x-hx)/28)**2+((y-hy)/30)**2<=1) return 'head';
+  if(leg){ if(x>=160&&x<=236&&y>=284&&y<=412) return 'inj'; }
+  else if(x>=184&&x<=246&&y>=96&&y<=262) return 'inj';
+  if(x>=40&&x<=250&&y>=70&&y<=412) return 'clothes';
+  return 'other';
+};
+
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS.replace(/^<defs>|<\/defs>$/g,'')}</svg>`);
+/* ---------- state ---------- */
+let S,trials,ti,T,lit=null,timer=null,flashing=false,fT1,fT2,busy=false;
+const chipSets={};
+document.querySelectorAll('.chips').forEach(el=>{
+  const k=el.dataset.k,opts=el.dataset.opts?el.dataset.opts.split('|'):['1','2','3','4','5'];
+  el.innerHTML=opts.map(o=>{const [v,l]=o.includes(':')?o.split(':'):[o,o];return `<button class="chip" type="button" aria-pressed="false" data-v="${esc(v)}">${esc(l)}</button>`}).join('');
+  chipSets[k]=el;
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    onChip(k,b.dataset.v);});
+});
+function resetChips(k){chipSets[k].querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(){
+  S={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),startedAt:new Date().toISOString(),
+     nick:$('#nick').value.trim().slice(0,30),age:$('#age').value,device:matchMedia('(pointer:coarse)').matches?'touch':'mouse',
+     declaredFirst:null,comfortStyle:null,lookedMost:null,trials:[]};
+  ['declaredFirst','comfortStyle','lookedMost'].forEach(resetChips);
+  $('#go2').disabled=true;$('#go3').disabled=true;
+  trials=shuffle(CONDS.map(c=>({c,v:0})));ti=0;
+  show('s-pre');
+}
+function onChip(k,v){
+  if(k==='declaredFirst'||k==='comfortStyle'){S[k]=k==='comfortStyle'?+v:v;$('#go2').disabled=!(S.declaredFirst&&S.comfortStyle)}
+  else if(k==='lookedMost'){S.lookedMost=v;$('#go3').disabled=false}
+  else if(T){ if(T[k]!=null)T.changes++; if(T.rateMs==null)T.rateMs=Date.now()-T.t0;
+    T[k]=k==='festive'?+v:v; $('#next').disabled=!(T.festive&&T.wedding)}
+}
+
+/* ---------- flashlight trial ---------- */
+const stage=$('#stage'),dark=$('#dark'),hint=$('#hint');
+function beginTrial(){
+  const {c,v}=trials[ti];
+  T={cond:c,variant:v,order:ti+1,t0:Date.now(),dwell:{head:0,clothes:0,inj:0,other:0},first:null,run:{r:null,ms:0},festive:null,wedding:null,changes:0,rateMs:null,path:[]};
+  $('#fig').innerHTML=fig(c,v);$('#count').textContent=`אורח ${ti+1} מתוך ${trials.length}`;$('#next').textContent=ti+1<trials.length?'לאורח הבא':'סוף המשמרת';$('#next').disabled=true;$('#prog').style.width=((ti+1)/trials.length*100)+'%';
+  resetChips('festive');resetChips('wedding');$('#next').disabled=true;
+  lit=null;paint();
+  clearTimeout(fT1);clearTimeout(fT2);flashing=true;hint.style.opacity=0;
+  dark.style.transition='none';dark.style.opacity=0;
+  fT1=setTimeout(()=>{dark.style.transition='opacity .35s ease-in';dark.style.opacity=1},900);
+  fT2=setTimeout(()=>{flashing=false;if(T)T.t0=Date.now();if(!lit)hint.style.opacity=1},1250);
+  clearInterval(timer);timer=setInterval(tick,100);
+  show('s-trial');
+}
+function toView(e){
+  const r=stage.getBoundingClientRect();
+  return {px:e.clientX-r.left,py:e.clientY-r.top,x:(e.clientX-r.left)/r.width*300,y:(e.clientY-r.top)/r.height*420,w:r.width};
+}
+function paint(){
+  if(!lit){dark.style.background='rgba(8,10,13,.97)';return}
+  const R=lit.w*0.34;
+  dark.style.background=`radial-gradient(circle ${R}px at ${lit.px}px ${lit.py}px, rgba(8,10,13,0) 0, rgba(8,10,13,0) ${R*.55}px, rgba(8,10,13,.97) ${R}px)`;
+}
+function move(e){
+  const p=toView(e);
+  if(p.x<0||p.y<0||p.x>300||p.y>420){lit=null}else{lit=p;if(!flashing)hint.style.opacity=0}
+  paint();
+}
+stage.addEventListener('pointermove',move);
+stage.addEventListener('pointerdown',e=>{try{stage.setPointerCapture(e.pointerId)}catch(_){ }move(e)});
+stage.addEventListener('pointerleave',()=>{lit=null;paint()});
+stage.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){lit=null;paint()}});
+stage.addEventListener('pointercancel',()=>{lit=null;paint()});
+function tick(){
+  if(!T||!lit||flashing)return;
+  const r=hit(T.cond,lit.x,lit.y);
+  T.dwell[r]+=100;
+  if(T.path.length<500)T.path.push([Math.round(lit.x),Math.round(lit.y)]);
+  if(T.run.r===r)T.run.ms+=100;else T.run={r,ms:100};
+  if(!T.first&&r!=='other'&&T.run.ms>=300)T.first=r;
+}
+$('#next').addEventListener('click',()=>{
+  if(!T||busy)return;busy=true;$('#next').disabled=true;
+  clearInterval(timer);T.totalMs=Date.now()-T.t0;delete T.run;delete T.t0;
+  const yes=T.wedding==='כן',st=$('#stamp');
+  st.textContent=yes?'נכנס/ת!':'לא הערב';st.style.color=yes?'#5fc18a':'#c9c2b6';
+  lit=null;dark.style.transition='opacity .25s';dark.style.opacity=0;st.classList.add('on');
+  S.trials.push(T);T=null;ti++;
+  setTimeout(()=>{st.classList.remove('on');busy=false;if(ti<trials.length)beginTrial();else show('s-post')},850);
+});
+
+/* ---------- storage ---------- */
+const SB_URL='https://rhtaggxwfdmhthjdgpbc.supabase.co',SB_KEY='sb_publishable_d-Fbynl6m0SzoTzROESPew_4hG4o8P5';
+const SBH={apikey:SB_KEY,'Content-Type':'application/json'};
+async function sbInsert(s){
+  for(let i=0;i<3;i++){
+    try{const r=await fetch(SB_URL+'/rest/v1/sessions',{method:'POST',headers:{...SBH,Prefer:'return=minimal'},body:JSON.stringify({id:s.id,data:s})});
+      if(r.ok||r.status===409)return true;window.__saveErr='http '+r.status;}catch(e){window.__saveErr='network'}
+    await new Promise(r=>setTimeout(r,800*(i+1)));
+  }
+  return false;
+}
+async function sbAll(){
+  const r=await fetch(SB_URL+'/rest/v1/sessions?select=data&order=created_at.asc&limit=1000',{headers:SBH});
+  if(!r.ok)throw new Error('http '+r.status);
+  return (await r.json()).map(x=>x.data).filter(Boolean);
+}
+function localAll(){try{return JSON.parse(localStorage.getItem('flash-sessions')||'[]')}catch(_){return[]}}
+function localPut(s){try{const a=localAll().filter(x=>x.id!==s.id);a.push(s);localStorage.setItem('flash-sessions',JSON.stringify(a));return true}catch(_){return false}}
+function localDel(id){try{localStorage.setItem('flash-sessions',JSON.stringify(localAll().filter(x=>x.id!==id)))}catch(_){}}
+async function save(s){
+  if(await sbInsert(s)){localDel(s.id);return 'db'}
+  return localPut(s)?'local':'none';
+}
+$('#go3').addEventListener('click',async()=>{
+  S.finishedAt=new Date().toISOString();showCert();show('s-end');$('#saved').textContent='שומר…';
+  const w=await save(S);
+  $('#saved').textContent=w==='db'?'✓ התשובות נשמרו. הניסוי הסתיים.':w==='local'?'התשובות נשמרו במכשיר הזה בלבד ('+window.__saveErr+').':'לא הצלחנו לשמור את התשובות ('+window.__saveErr+').';
+});
+function showCert(){
+  const tr=S.trials,yes=tr.filter(t=>t.wedding==='כן').length,stars=avg(tr.map(t=>t.festive).filter(Boolean))||0;
+  const [ty,de]=yes>=7?['הסלקטור/ית הנדיב/ה','כמעט כולם נכנסו. אצלך החתונה מלאה ורוקדת.']:yes>=4?['הסלקטור/ית עם העין','מכניס/ה לפי סטייל, ולא מתפשר/ת על לוק.']:['הסלקטור/ית הקשוח/ה','הסטנדרטים גבוהים. רק המלוטשים עוברים.'];
+  $('#ctype').textContent=ty;$('#cdesc').textContent=`${de} הכנסת ${yes} מתוך ${tr.length} אורחים, ציון זוהר ממוצע ${stars.toFixed(1)} כוכבים.`;
+  const inj=tr.filter(t=>kindOf(t.cond)!=='none');const {d,t}=injShare(inj);const firstInj=inj.filter(x=>x.first==='inj').length;
+  $('#reveal').textContent=`בראיון אמרת שהעין שלך נוחתת קודם ${({head:'על הפנים',clothes:'על הלבוש',inj:'על הפציעה'})[S.declaredFirst]||''}. הנה לאן הפנס שלך הלך באמת:`;
+  $('#mine').innerHTML=tr.map(x=>fig(x.cond,0,`<rect width="300" height="420" fill="#0b0d10" opacity=".55"/>`+(x.path||[]).map(([a,b])=>`<circle cx="${+a}" cy="${+b}" r="11" fill="#ffd24a" opacity=".12"/>`).join(''))).join('');
+  $('#reveal2').textContent=`אצל האורחים הפצועים, ${pct(d.inj,t)}% מזמן הפנס היה על הפציעה או הפרוטזה, ${pct(d.clothes,t)}% על הבגדים. אצל ${firstInj} מתוך ${inj.length} מהם, הפנס נעצר קודם כול על הפציעה.`;
+}
+$('#go1').addEventListener('click',start);
+$('#go2').addEventListener('click',beginTrial);
+$('#again').addEventListener('click',()=>{$('#nick').value='';$('#age').value='';show('s-intro')});
+
+/* ---------- results ---------- */
+let all=[];
+async function loadResults(){
+  $('#sub').textContent='טוען נתונים…';
+  let remote=[];
+  try{remote=await sbAll()}catch(e){$('#sub').textContent='לא הצלחנו לטעון מ-Supabase ('+e.message+').'}
+  const seen=new Set(remote.map(s=>s.id));
+  all=remote.concat(localAll().filter(s=>!seen.has(s.id))).filter(s=>Array.isArray(s.trials)&&s.trials.length);
+  all.sort((a,b)=>String(a.startedAt).localeCompare(String(b.startedAt)));
+  renderResults();
+}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function byCond(){
+  const o={};CONDS.forEach(c=>o[c]={dw:{head:0,clothes:0,inj:0,other:0},first:{head:0,clothes:0,inj:0},n:0,fest:[],yes:0,path:[]});
+  all.forEach(s=>s.trials.forEach(t=>{const g=o[t.cond];if(!g)return;g.n++;REG.forEach(r=>g.dw[r]+=(t.dwell&&t.dwell[r])||0);
+    if(t.first&&g.first[t.first]!=null)g.first[t.first]++;if(t.festive)g.fest.push(t.festive);if(t.wedding==='כן')g.yes++;
+    (t.path||[]).forEach(p=>g.path.push(p));}));
+  return o;
+}
+const R3=['head','clothes','inj'];
+function injShare(trs){const d={head:0,clothes:0,inj:0};trs.forEach(t=>R3.forEach(r=>d[r]+=(t.dwell&&t.dwell[r])||0));return {d,t:d.head+d.clothes+d.inj}}
+function renderResults(){
+  const n=all.length,G=byCond();
+  if(!n){$('#headline').textContent='עוד אין נתונים';$('#sub').textContent='תוצאות מופיעות כאן רק אחרי שנסיין עובר את כל 8 האיורים, עונה על השאלה האחרונה ולוחץ "סיום".';
+    ['#kpis','#dwell','#heat','#first'].forEach(s=>$(s).innerHTML='');$('#ppl tbody').innerHTML='';return}
+  const allT=all.flatMap(s=>s.trials);
+  const reg=injShare(allT.filter(t=>kindOf(t.cond)==='reg')),ad=injShare(allT.filter(t=>kindOf(t.cond)==='adapt'));
+  const aT=pct(reg.d.inj,reg.t),aA=pct(ad.d.inj,ad.t);
+  $('#headline').textContent=aA<aT?`בבגד מותאם הפנס שהה פחות על הפציעה: ${aA}% לעומת ${aT}% בבגד רגיל`:`הבגד המותאם לא הוריד את המבט מהפציעה: ${aA}% לעומת ${aT}% בבגד רגיל`;
+  $('#sub').textContent=`${n} נסיינים · ${n*8} איורים. האחוזים הם מזמן ההארה על הדמות (בלי הרקע). יד ורגל יחד.`;
+  const fk=k=>avg(allT.filter(t=>kindOf(t.cond)===k&&t.festive).map(t=>t.festive));
+  const decl=all.filter(s=>s.declaredFirst&&s.declaredFirst!=='inj').length,fT=fk('reg'),fA=fk('adapt');
+  $('#kpis').innerHTML=[[n,'נסיינים'],[`${decl}/${n}`,'הצהירו שהעין לא נוחתת קודם על הפציעה'],[fT!=null?fT.toFixed(1):'–','חגיגיות, בגד רגיל'],[fA!=null?fA.toFixed(1):'–','חגיגיות, בגד מותאם']]
+    .map(([b,l])=>`<div class="kpi"><b>${esc(b)}</b>${esc(l)}</div>`).join('');
+  $('#legend').innerHTML=R3.map(r=>`<span><i style="background:${RC[r]}"></i>${RL[r]}</span>`).join('');
+  $('#dwell').innerHTML=CONDS.map(c=>{const d=G[c].dw,t=d.head+d.clothes+d.inj;
+    return `<div class="row"><div class="lb"><span>${CL[c]}</span><span class="mute">חגיגיות ${G[c].fest.length?avg(G[c].fest).toFixed(1):'–'}</span></div><div class="bar">${R3.map(r=>`<span title="${RL[r]} ${pct(d[r],t)}%" style="width:${pct(d[r],t)}%;background:${RC[r]}"></span>`).join('')}</div>
+    <div class="mute" style="font-size:14px">${R3.map(r=>`${RL[r]} ${pct(d[r],t)}%`).join(' · ')}</div></div>`}).join('');
+  $('#heat').innerHTML=CONDS.map(c=>{const pts=G[c].path.filter((_,i)=>i%2===0).slice(0,4000);
+    const dots=`<rect width="300" height="420" fill="#0b0d10" opacity=".55"/>`+pts.map(([x,y])=>`<circle cx="${+x}" cy="${+y}" r="9" fill="#ffd24a" opacity=".07"/>`).join('');
+    return `<figure>${fig(c,0,dots)}<figcaption>${CL[c]}</figcaption></figure>`}).join('');
+  $('#first').innerHTML=CONDS.map(c=>{const f=G[c].first,t=f.head+f.clothes+f.inj;
+    return `<div class="row"><div class="lb"><span>${CL[c]}</span><span class="mute">${R3.map(r=>`${RL[r]} ${f[r]}`).join(' · ')}</span></div><div class="bar">${R3.map(r=>`<span style="width:${pct(f[r],t)}%;background:${RC[r]}"></span>`).join('')}</div></div>`}).join('');
+  $('#ppl tbody').innerHTML=all.map((s,i)=>{
+    const fx=s.trials.filter(t=>kindOf(t.cond)!=='none');const {d,t:tot}=injShare(fx);
+    const top=tot?R3.slice().sort((a,b)=>d[b]-d[a])[0]:null;
+    const firstInj=fx.filter(t=>t.first==='inj').length;const gap=s.declaredFirst&&s.declaredFirst!=='inj'&&firstInj>fx.length/2;
+    const fr=k=>{const a=avg(s.trials.filter(t=>kindOf(t.cond)===k).map(t=>t.festive).filter(Boolean));return a==null?'–':a.toFixed(1)};
+    return `<tr><td>${esc(s.nick||('נסיין/ית '+(i+1)))}<div class="mute">${esc(s.age||'')}</div></td><td>${esc(RL[s.declaredFirst]||s.personFirst||'–')}</td><td>${esc(s.lookedMost||'–')}</td><td>${top?RL[top]:'–'} ${gap?'<span class="gap">פער</span>':''}</td><td>${pct(d.inj,tot)}%</td><td>${fr('reg')} / ${fr('adapt')}</td></tr>`}).join('');
+}
+function toCSV(){
+  const h=['session','nick','age','device','declaredFirst','comfortStyle','lookedMost','order','condition','variant','body','kind','head_ms','clothes_ms','injury_ms','other_ms','first','festive','wedding','changes','rate_ms','total_ms'];
+  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=all.flatMap(s=>s.trials.map(t=>[s.id,s.nick,s.age,s.device,s.declaredFirst||s.personFirst,s.comfortStyle,s.lookedMost,t.order,t.cond,t.variant,t.cond.split('-')[0],kindOf(t.cond),t.dwell.head,t.dwell.clothes,t.dwell.inj,t.dwell.other,t.first,t.festive,t.wedding,t.changes,t.rateMs,t.totalMs].map(q).join(',')));
+  return '﻿'+[h.join(',')].concat(rows).join('\n');
+}
+$('#copy').addEventListener('click',async()=>{
+  const c=toCSV(),ta=$('#csv');ta.value=c;
+  try{await navigator.clipboard.writeText(c);$('#copy').textContent='הועתק! להדביק באקסל'}catch(_){ta.hidden=false;ta.select();$('#copy').textContent='העתיקי מהתיבה למטה'}
+});
+$('#back').addEventListener('click',e=>{e.preventDefault();location.hash='';route()});
+function route(){if(location.hash==='#results'){show('s-results');loadResults()}else if(document.querySelector('#s-results.on'))show('s-intro')}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
